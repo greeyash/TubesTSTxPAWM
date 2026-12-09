@@ -256,7 +256,7 @@ Ketahanan: timeout 5 detik (45 detik untuk membuat rencana, tanpa retry), retry 
 - [x] Akun admin, akun uji wisatawan dan pengelola (`wisatawan@bebas.test`, `pengelola@bebas.test`)
 - [ ] API key per kelompok pemakai: dibuat saat diminta. Saat ini kedua kelompok pemakai memakai endpoint tanpa kunci
 - [ ] Entri API Registry: base URL, link `/docs`, auth `Bearer JWT + X-API-Key`, status Online (batas akhir Minggu 14)
-- [ ] README.pdf di repo (`docs/README.pdf`)
+- [x] README.pdf di repo (`docs/README.pdf`)
 
 ## Checklist Tugas 3
 
