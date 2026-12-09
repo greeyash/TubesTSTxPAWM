@@ -17,7 +17,11 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "site.stei.bebas"
+      "package": "site.stei.bebas",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -42,7 +46,16 @@
     },
     "extra": {
       "apiUrl": "https://bebas.stei.site/api",
-      "integrationUrl": "https://tubeststxpawm-production.up.railway.app"
-    }
+      "integrationUrl": "https://tubeststxpawm-production.up.railway.app",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a2be5194-3d10-436f-b34d-fe75e5965d04"
+      }
+    },
+    "owner": "greeyash"
   }
 }
