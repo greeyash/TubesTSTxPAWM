@@ -202,7 +202,16 @@ API key hanya tampil sekali saat dibuat. Server hanya menyimpan hash SHA-256-nya
 | Saran untuk pemakai | Pasang timeout ±5 detik dan cache hasil ±5 menit. Data tempat dan koridor jarang berubah |
 | Laporan bug | GitHub Issue di repo ini |
 
-Daftar kelompok yang memakai API Bebas, dan API kelompok lain yang dipakai Bebas, akan dicatat di sini saat Tugas 3.
+**Kelompok yang terintegrasi dengan Bebas (Tugas 3)**
+
+Kesepakatan dibuat secara lisan di kelas pada 7 Desember 2026 dan dicatat lengkap di `integration-service/README.txt` (bagian 6).
+
+| Kelompok | Bebas memakai API mereka | Mereka memakai API Bebas |
+|---|---|---|
+| K01 cici claypot (Kisah & Kalender Budaya), `https://ciciclaypot.stei.fun/api` | `events` (acara di sekitar tempat dan acara besar ≥ 500 pengunjung), `stories/nearby` | Ya, lewat endpoint data non-pribadi tanpa API key |
+| K01 bertiga sama titut (Bolang, Jelajah Rute), `https://bertigasamatitut.stei.fun/api` | `places` (Katalog Mini, 55 destinasi) | Ya, lewat endpoint data non-pribadi tanpa API key |
+
+Pemanggilan ke kedua kelompok dilakukan oleh layanan integrasi di luar STB, bukan oleh core. Bukti pemanggilan (screenshot dan log) ada di `docs/bukti/`.
 
 ## Integrasi dengan Jelajah Nusantara
 
@@ -243,10 +252,20 @@ Ketahanan: timeout 5 detik (45 detik untuk membuat rencana, tanpa retry), retry 
 - [x] Gateway Nginx dengan rate limit, auth JWT + API key (bonus auth & authorization)
 - [x] `/api/health`, Swagger `/api/docs`, kontrak `docs/openapi.json`
 - [x] Seed 6 koridor dan 33 tempat, tes otomatis (`pytest -q`)
-- [ ] Deploy ke STB dan tunnel `https://bebas.stei.site/api/health` menjawab 200
-- [ ] Akun admin, akun uji wisatawan dan pengelola, API key per kelompok pemakai
+- [x] Deploy ke STB dan tunnel `https://bebas.stei.site/api/health` menjawab 200
+- [x] Akun admin, akun uji wisatawan dan pengelola (`wisatawan@bebas.test`, `pengelola@bebas.test`)
+- [ ] API key per kelompok pemakai: dibuat saat diminta. Saat ini kedua kelompok pemakai memakai endpoint tanpa kunci
 - [ ] Entri API Registry: base URL, link `/docs`, auth `Bearer JWT + X-API-Key`, status Online (batas akhir Minggu 14)
 - [ ] README.pdf di repo (`docs/README.pdf`)
+
+## Checklist Tugas 3
+
+- [x] Layanan integrasi `integration-service/` di-deploy di luar STB (Railway): `https://tubeststxpawm-production.up.railway.app/health`
+- [x] Memakai API 2 kelompok lain (Kisah & Kalender Budaya, Bolang) ditambah Open-Meteo
+- [x] Ketahanan: timeout, retry, cache, data lama sebagai cadangan, pesan `unavailable` yang jelas
+- [x] Kesepakatan tertulis dan bukti pemanggilan di `integration-service/README.txt` dan `docs/bukti/`
+- [ ] Kesepakatan yang sama dicatat di README kedua kelompok lain
+- [ ] Aplikasi mobile memakai layanan integrasi (`integrationUrl` di `mobile/app.json`) dan APK release
 
 ## Contoh
 
