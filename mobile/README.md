@@ -1,6 +1,6 @@
 # Xplore Bandung
 
-Aplikasi React Native (Expo SDK 58) dari kelompok Bebas: perencana wisata dan kuliner di Bandung yang memperhitungkan prediksi macet dan cuaca. Aplikasi ini memakai microservice Bebas di `https://bebas.stei.site/api`.
+Aplikasi React Native (Expo SDK 58) dari kelompok Bebas: perencana wisata dan kuliner di Bandung yang memperhitungkan prediksi macet dan cuaca. Aplikasi ini memakai microservice Bebas di `https://bebas.stei.site/api` dan layanan integrasi di `https://tubeststxpawm-production.up.railway.app` (acara dan kisah dari Kisah & Kalender Budaya, destinasi dari Bolang, cuaca dari Open-Meteo). Kedua alamat diatur di `app.json` (`expo.extra.apiUrl` dan `expo.extra.integrationUrl`).
 
 ## Menjalankan dengan Expo Go
 
@@ -20,6 +20,8 @@ Untuk memakai backend lokal, ganti alamat API saat menjalankan:
 ```bash
 EXPO_PUBLIC_API_URL=http://<ip-laptop>:8000/api npx expo start
 ```
+
+Layanan integrasi lokal bisa dipakai dengan menambahkan `EXPO_PUBLIC_INTEGRATION_URL=http://<ip-laptop>:8100`.
 
 ## Akun demo
 

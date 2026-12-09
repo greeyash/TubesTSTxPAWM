@@ -1,10 +1,10 @@
 LAYANAN INTEGRASI BEBAS · XPLORE BANDUNG
 Tugas 3 TST, Kelompok Bebas (K02, Tourism)
 
-URL layanan   : <isi setelah deploy, mis. https://bebas-integration.onrender.com>
-Dokumentasi   : <URL layanan>/docs
-Health check  : <URL layanan>/health
-Repositori    : https://github.com/greeyash/BandungXplore_TSTPAWM (folder integration-service)
+URL layanan   : https://tubeststxpawm-production.up.railway.app (Railway, di luar STB)
+Dokumentasi   : https://tubeststxpawm-production.up.railway.app/docs
+Health check  : https://tubeststxpawm-production.up.railway.app/health
+Repositori    : https://github.com/greeyash/TubesTSTxPAWM (folder integration-service)
 
 ------------------------------------------------------------
 1. APA YANG DIINTEGRASIKAN
@@ -106,10 +106,12 @@ Docker:
   docker build -t bebas-integration integration-service
   docker run -d --restart unless-stopped -p 8100:8100 bebas-integration
 
-Deploy (pilih salah satu, di luar STB):
-  a) Render.com > New Web Service > repo ini, Root Directory "integration-service",
-     Runtime Docker. URL https://<nama>.onrender.com langsung didapat.
-  b) Laptop: jalankan Docker di atas, lalu "cloudflared tunnel --url http://localhost:8100"
+Deploy (di luar STB). Yang dipakai sekarang: Railway.
+  a) Railway > New Project > Deploy from GitHub repo ini. Di Settings isi Root Directory
+     "/integration-service" (Dockerfile terpakai otomatis), di Variables isi PORT=8100,
+     lalu Settings > Networking > Generate Domain dengan port 8100.
+     Hasil: https://tubeststxpawm-production.up.railway.app
+  b) Cadangan saat demo, laptop: jalankan Docker di atas, lalu "cloudflared tunnel --url http://localhost:8100"
      untuk URL publik https://<acak>.trycloudflare.com (laptop harus tetap menyala).
 
 Variabel opsional: BEBAS_URL, KKB_URL, BOLANG_URL, OPEN_METEO_URL, UPSTREAM_TIMEOUT_S (5),

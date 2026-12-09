@@ -224,6 +224,8 @@ Destinasi K1 bisa masuk itinerary Bebas. Item rencana menerima `external`, yaitu
 
 **Tugas 3: layanan integrasi (`integration-service/`, di luar STB)**
 
+Berjalan di Railway: `https://tubeststxpawm-production.up.railway.app` (health check `https://tubeststxpawm-production.up.railway.app/health`, dokumentasi `https://tubeststxpawm-production.up.railway.app/docs`).
+
 | Penyedia | Endpoint | Dipakai untuk |
 |---|---|---|
 | Kisah & Kalender Budaya | `GET /api/events?from&to&min_attendance=500` | Acara besar jadi sinyal keramaian: peringatan di jadwal dan tanda di pemilih tanggal |
