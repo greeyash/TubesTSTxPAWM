@@ -255,7 +255,7 @@ Ketahanan: timeout 5 detik (45 detik untuk membuat rencana, tanpa retry), retry 
 - [x] Deploy ke STB dan tunnel `https://bebas.stei.site/api/health` menjawab 200
 - [x] Akun admin, akun uji wisatawan dan pengelola (`wisatawan@bebas.test`, `pengelola@bebas.test`)
 - [ ] API key per kelompok pemakai: dibuat saat diminta. Saat ini kedua kelompok pemakai memakai endpoint tanpa kunci
-- [ ] Entri API Registry: base URL, link `/docs`, auth `Bearer JWT + X-API-Key`, status Online (batas akhir Minggu 14)
+- [x] Entri API Registry: base URL, link `/docs`, auth `Bearer JWT + X-API-Key`, status Online (batas akhir Minggu 14)
 - [x] README.pdf di repo (`docs/README.pdf`)
 
 ## Checklist Tugas 3
