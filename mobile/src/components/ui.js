@@ -114,6 +114,9 @@ export function SectionHeader({ title, subtitle, action, onAction }) {
   );
 }
 
+// Wikimedia menolak (403) User-Agent bawaan Android (okhttp), jadi foto dikirim dengan identitas aplikasi.
+const PHOTO_HEADERS = { 'User-Agent': 'XploreBandung/1.0 (Tugas Besar TST-PAWM ITB; https://github.com/greeyash/TubesTSTxPAWM)' };
+
 // Foto tempat (Wikimedia Commons). Kalau tidak ada / gagal dimuat, tampil ilustrasi gradasi + ikon kategori.
 export function PlaceArt({ category, height = 120, style, children, iconSize, iconStyle, photo }) {
   const [failed, setFailed] = useState(false);
@@ -122,7 +125,7 @@ export function PlaceArt({ category, height = 120, style, children, iconSize, ic
   return (
     <LinearGradient colors={art.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[{ height, borderRadius: radius, overflow: 'hidden' }, style]}>
       {showPhoto ? (
-        <Image source={{ uri: photo }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailed(true)} />
+        <Image source={{ uri: photo, headers: PHOTO_HEADERS }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailed(true)} />
       ) : (
         <>
           <View style={[styles.artBlob, { top: -height * 0.3, right: -height * 0.2, width: height, height }]} />
