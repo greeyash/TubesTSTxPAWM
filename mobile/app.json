@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#DCEBFA",
+        "backgroundColor": "#3A7BC8",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -42,7 +42,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#DCEBFA"
+      "backgroundColor": "#3A7BC8"
     },
     "extra": {
       "apiUrl": "https://bebas.stei.site/api",

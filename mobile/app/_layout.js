@@ -1,7 +1,9 @@
+import { useState } from 'react';
+import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Loading, Sky } from '../src/components/ui';
+import BrandSplash from '../src/components/BrandSplash';
 import { AuthProvider, useAuth } from '../src/lib/auth';
 
 export default function RootLayout() {
@@ -16,15 +18,20 @@ export default function RootLayout() {
 }
 
 function RootStack() {
-  const { token, isLoading } = useAuth();
-  if (isLoading) {
-    return (
-      <Sky>
-        <Loading text="Menyiapkan Xplore Bandung…" />
-      </Sky>
-    );
-  }
+  const { isLoading } = useAuth();
+  const [splashDone, setSplashDone] = useState(false);
 
+  return (
+    <View style={{ flex: 1 }}>
+      {!isLoading && <AppStack />}
+      {/* splash beranimasi menutupi layar sampai sesi selesai dicek */}
+      {!splashDone && <BrandSplash ready={!isLoading} onDone={() => setSplashDone(true)} />}
+    </View>
+  );
+}
+
+function AppStack() {
+  const { token } = useAuth();
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: 'transparent' } }}>
       {/* Layar yang butuh login */}
